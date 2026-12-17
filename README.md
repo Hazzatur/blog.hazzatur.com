@@ -1,68 +1,48 @@
-# blog
+# blog.hazzatur.com: Notes from Carcosa
 
-## Build Setup
+The blog of **Hazzatur**. Markdown in `posts/`, static HTML out in `dist/`.
+A few hundred lines of plain Node ([build.js](build.js) + [templates.js](templates.js)), with [marked](https://marked.js.org) as the only dependency.
+
+## Write
 
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+npm install
+npm run new -- "My post title"   # creates posts/YYYY-MM-DD-my-post-title.md as a draft
+npm run dev                      # http://localhost:4000, live reload, drafts visible
 ```
 
-For detailed explanation on how things work, check out the [documentation](https://nuxtjs.org).
+Front matter:
 
-## Special Directories
+```yaml
+---
+title: My post title          # required
+date: 2026-12-17              # required (or taken from the file name)
+description: One-line summary # used in lists, meta tags and RSS
+tags: [android, ai]           # or a YAML list
+draft: true                   # hidden from production builds
+updated: 2027-01-02           # optional
+slug: custom-url              # optional, defaults to the file name
+---
+```
 
-You can create the following extra directories, some of which have special behaviors. Only `pages` is required; you can delete them if you don't want to use their functionality.
+Images go in `static/images/` and are referenced as `/images/name.png`.
+Everything in `static/` is copied to the site root as-is.
 
-### `assets`
+## Build
 
-The assets directory contains your uncompiled assets such as Stylus or Sass files, images, or fonts.
+```bash
+npm run build   # → dist/
+```
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/assets).
+Generates the index, one page per post, tag pages, `feed.xml` (RSS with full content), `sitemap.xml` and `404.html`.
 
-### `components`
+## Deploy (Cloudflare Pages)
 
-The components directory contains your Vue.js components. Components make up the different parts of your page and can be reused and imported into your pages, layouts and even other components.
+| Setting | Value |
+| --- | --- |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | from `.node-version` (22) |
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/components).
-
-### `layouts`
-
-Layouts are a great help when you want to change the look and feel of your Nuxt app, whether you want to include a sidebar or have distinct layouts for mobile and desktop.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/layouts).
-
-### `pages`
-
-This directory contains your application views and routes. Nuxt will read all the `*.vue` files inside this directory and setup Vue Router automatically.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/get-started/routing).
-
-### `plugins`
-
-The plugins directory contains JavaScript plugins that you want to run before instantiating the root Vue.js Application. This is the place to add Vue plugins and to inject functions or constants. Every time you need to use `Vue.use()`, you should create a file in `plugins/` and add its path to plugins in `nuxt.config.js`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/plugins).
-
-### `static`
-
-This directory contains your static files. Each file inside this directory is mapped to `/`.
-
-Example: `/static/robots.txt` is mapped as `/robots.txt`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/static).
-
-### `store`
-
-This directory contains your Vuex store files. Creating a file in this directory automatically activates Vuex.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/store).
+Every push to `main` builds and goes live.
